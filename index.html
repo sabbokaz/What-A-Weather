@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Weather</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-glow" aria-hidden="true">
+      <span class="glow glow-one"></span>
+      <span class="glow glow-two"></span>
+      <span class="glow glow-three"></span>
+      <span class="glow glow-four"></span>
+      <span class="glow glow-five"></span>
+    </div>
+
+    <main class="app">
+      <section class="weather-panel" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">Current conditions</p>
+          <h1 id="page-title">Weather Lookup</h1>
+        </div>
+
+        <form id="weather-form" class="search-form">
+          <label for="location-input">City name or ZIP code</label>
+          <div class="search-row">
+            <input
+              id="location-input"
+              name="location"
+              type="search"
+              placeholder="Try Chicago or 10001"
+              autocomplete="postal-code"
+              required
+            />
+            <button type="submit">Here You Go!</button>
+          </div>
+        </form>
+
+        <p id="status-message" class="status" role="status" aria-live="polite"></p>
+
+        <article id="weather-card" class="weather-card hidden" aria-live="polite">
+          <p class="observed">Observed at: <span id="observed-time"></span></p>
+
+          <div class="temperature-row">
+            <p id="temperature" class="temperature"></p>
+            <p id="weather-summary" class="summary"></p>
+          </div>
+
+          <dl class="weather-details">
+            <div>
+              <dt>Feels like</dt>
+              <dd id="feels-like"></dd>
+            </div>
+            <div>
+              <dt>Precipitation</dt>
+              <dd id="precipitation"></dd>
+            </div>
+            <div>
+              <dt>Wind</dt>
+              <dd id="wind"></dd>
+            </div>
+            <div>
+              <dt>Humidity</dt>
+              <dd id="humidity"></dd>
+            </div>
+            <div class="location-detail">
+              <dt>Location</dt>
+              <dd id="location-name"></dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
